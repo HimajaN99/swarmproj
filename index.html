@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Awesome Page</title>
+  <meta name="description" content="A colorful starter index.html" />
+  <style>
+    :root{
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --text: #e5e7eb;      /* gray-200 */
+      --muted: #94a3b8;     /* slate-400 */
+      --primary: #22d3ee;   /* cyan-400 */
+      --accent: #a78bfa;    /* violet-400 */
+      --ring: #22d3ee55;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --glass: rgba(255,255,255,.05);
+      --grad: radial-gradient(1200px 600px at 10% -10%, #22d3ee25, transparent 60%),
+              radial-gradient(1200px 600px at 110% 10%, #a78bfa25, transparent 60%);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: var(--bg);
+      background-image: var(--grad);
+      line-height:1.6;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(0deg, transparent, rgba(0,0,0,.25));
+      border-bottom: 1px solid #ffffff15;
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:14px 18px}
+    .nav{display:flex; align-items:center; gap:18px; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .logo{
+      width:32px; height:32px; border-radius:8px;
+      background: conic-gradient(from 90deg, var(--primary), var(--accent));
+      box-shadow: 0 0 0 3px #ffffff0f inset, 0 6px 20px #00000055;
+    }
+    .nav a{opacity:.9}
+    .nav .links{display:flex; gap:14px; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:10px 16px; border-radius:999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color:#0b1020; font-weight:700; border:none; cursor:pointer;
+      box-shadow: var(--shadow);
+    }
+    .btn:focus{outline: 3px solid var(--ring)}
+    .hero{
+      display:grid; gap:24px; align-items:center;
+      grid-template-columns: 1.1fr 1fr;
+      padding: 60px 18px 40px;
+    }
+    .hero h1{font-size: clamp(28px, 6vw, 54px); line-height:1.1; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .panel{
+      background: var(--glass);
+      border: 1px solid #ffffff1e;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #ffffff12;
+    }
+    .grid{
+      display:grid; gap:18px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .kpi{display:flex; align-items:center; gap:14px}
+    .kpi .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: radial-gradient(circle at 40% 40%, var(--primary), var(--accent));
+      box-shadow: 0 0 12px #22d3eeaa;
+    }
+    .code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#0b1224; color:#d1d5db; padding:14px; border-radius: 12px; overflow:auto;
+      border:1px solid #ffffff12;
+    }
+    footer{
+      margin-top:40px; border-top:1px solid #ffffff14; color:var(--muted);
+      padding:24px 18px 60px; text-align:center;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>AwesomeSite</span>
+      </div>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#docs">Docs</a>
+        <a href="#contact">Contact</a>
+        <a href="#get-started" class="btn">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="panel">
+        <h1>Build fast. Ship often. Look good.</h1>
+        <p>A sleek, colorful starter you can use for Nginx, Apache, S3 static hosting, or any local dev server.</p>
+        <a id="get-started" class="btn" href="#features">Explore Features →</a>
+      </div>
+
+      <div class="panel card">
+        <h3 style="margin-top:0;">Quick Start</h3>
+        <div class="code" aria-label="code block"><pre>
+# Save this file as index.html
+# Then serve the current folder on port 8080:
+python3 -m http.server 8080
+# Open http://localhost:8080
+        </pre></div>
+        <div class="kpi" style="margin-top:10px;">
+          <span class="dot" aria-hidden="true"></span>
+          <div><strong>Tip:</strong> Put assets in <code>/assets</code> and link with <code>&lt;script src="assets/app.js"&gt;</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="panel">
+      <h2 style="margin:0 0 12px">Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Responsive</h3>
+          <p>Layouts adapt down to mobile with a single media query—no frameworks required.</p>
+        </div>
+        <div class="card">
+          <h3>Accessible</h3>
+          <p>Semantic HTML, focus styles, and good contrast baked in.</p>
+        </div>
+        <div class="card">
+          <h3>Pretty</h3>
+          <p>Soft glassmorphism, playful gradients, and cozy shadows for instant vibes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="panel" style="margin-top:18px">
+      <h2 style="margin:0 0 12px">Docs</h2>
+      <p>Edit styles in the <code>&lt;style&gt;</code> block. Replace sections as needed. To add a favicon, drop <code>favicon.ico</code> in the root.</p>
+    </section>
+
+    <section id="contact" class="panel" style="margin-top:18px">
+      <h2 style="margin:0 0 12px">Contact</h2>
+      <form onsubmit="event.preventDefault(); alert('Submitted!');" aria-label="contact form">
+        <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">
+          <input required placeholder="Your name" style="padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#0b1224;color:var(--text)" />
+          <input required type="email" placeholder="Email" style="padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#0b1224;color:var(--text)" />
+        </div>
+        <textarea required placeholder="Message" rows="4" style="margin-top:12px;width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#0b1224;color:var(--text)"></textarea>
+        <div style="margin-top:12px">
+          <button class="btn" type="submit">Send Message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> AwesomeSite • Built with vanilla HTML & CSS
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
